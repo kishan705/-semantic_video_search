@@ -1,0 +1,257 @@
+/* --- GLOBAL VARIABLES --- */
+:root {
+  --bg-color: #000000;
+  --chat-bg: #000000;
+  --user-msg: #2b2b2b;   /* Dark Grey for User */
+  --bot-msg-bg: #1a1a1a; /* Black for Bot */
+  
+  /* UPDATED ACCENT COLOR: DARK ORANGE */
+  --accent: #FF5500;     
+  
+  --text-primary: #FFFFFF;
+  --text-secondary: #B3B3B3;
+  --border-color: #333;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden; /* Prevents full page scroll */
+}
+
+/* --- MAIN CONTAINER --- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* --- 1. TOP HEADER (CINEMATIC ORANGE STYLE) --- */
+.top-bar {
+  padding: 15px 30px;
+  /* Fade out gradient */
+  background: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80px;
+  overflow: hidden;
+  border-bottom: none;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 2.5rem; 
+  color: var(--accent); /* Uses the new Dark Orange */
+  font-family: 'Arial Black', 'Impact', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  
+  /* THE CINEMATIC "CURVE" EFFECT */
+  transform: perspective(500px) rotateX(10deg) scaleY(1.1);
+  text-shadow: 
+    0px 4px 10px rgba(0,0,0,0.8),          /* Deep shadow */
+    0px 0px 20px rgba(255, 85, 0, 0.4);    /* Orange Glow */
+    
+  -webkit-text-stroke: 1px rgba(0,0,0,0.3);
+}
+
+/* --- 2. CONTENT AREA --- */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* --- LEFT: VIDEO PLAYER --- */
+.video-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #141414;
+  padding: 20px;
+  border-right: 1px solid var(--border-color);
+}
+
+.video-wrapper {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+  background: black;
+}
+
+video {
+  width: 100%;
+  display: block;
+}
+
+.video-info {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.video-info h2 {
+  color: white;
+  margin-bottom: 5px;
+}
+
+.video-info p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* --- RIGHT: CHAT INTERFACE --- */
+.chat-section {
+  flex: 1;
+  background: var(--chat-bg);
+  display: flex;
+  flex-direction: column;
+  min-width: 350px;
+}
+
+/* Chat Messages Area */
+.messages-list {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Message Bubbles */
+.message {
+  display: flex;
+  width: 100%;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message.user { justify-content: flex-end; }
+.message.bot { justify-content: flex-start; }
+
+.message-bubble {
+  max-width: 85%;
+  padding: 12px 18px;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  position: relative;
+}
+
+/* User Bubble Style */
+.message.user .message-bubble {
+  background: var(--user-msg);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* Bot Bubble Style (Orange Border & Glow) */
+.message.bot .message-bubble {
+  background: var(--bot-msg-bg);
+  color: white;
+  border: 1px solid var(--accent); /* Orange Border */
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 0 15px rgba(255, 85, 0, 0.1); /* Subtle Orange Glow */
+}
+
+/* Timestamp Buttons */
+.timestamp-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  border-top: 1px solid #333;
+  padding-top: 10px;
+}
+
+.timestamp-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #444;
+  color: #ccc;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.timestamp-btn::before {
+  content: "▶";
+  font-size: 0.7em;
+  color: var(--accent); /* Orange Play Icon */
+}
+
+.timestamp-btn:hover {
+  background: var(--accent); /* Orange Background on Hover */
+  border-color: var(--accent);
+  color: black; /* Text turns black for better contrast on orange */
+}
+
+.timestamp-btn:hover::before {
+  color: black;
+}
+
+/* --- INPUT AREA --- */
+.input-area {
+  padding: 20px;
+  background: black;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 25px;
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid #333;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.input-area input:focus {
+  border-color: var(--accent); /* Orange Border on Focus */
+}
+
+.input-area button {
+  background: var(--accent); /* Orange Button */
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.input-area button:hover {
+  transform: scale(1.1);
+}
+
+.input-area button svg {
+  fill: black; /* Black icon on Orange button looks cleaner */
+  width: 20px;
+  height: 20px;
+}
