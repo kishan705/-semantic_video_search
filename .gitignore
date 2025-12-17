@@ -1,6 +1,22 @@
-venv/
-__pycache__/
-.DS_Store
+# Ignore Data Files (Too big for GitHub)
 data/
 *.mp4
-*.lance
+*.jpg
+*.png
+
+# Ignore Database
+*.lance/
+lancedb/
+
+# Ignore Python System Files
+__pycache__/
+*.pyc
+.DS_Store
+
+# Ignore Virtual Environments
+venv/
+.venv/
+env/
+
+# Ignore Secrets (API Keys)
+.env
